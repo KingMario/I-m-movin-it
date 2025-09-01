@@ -9,6 +9,7 @@ import React, {
 type Tile = number | null;
 
 interface UsePuzzleGameOptions {
+  gameName: string;
   storageKey: string;
   recordKey: string;
   onSolved?: () => void;
@@ -25,6 +26,7 @@ export const USER_IMAGE_KEY = 'picturePuzzleUserImage';
 export const DEFAULT_IMAGE = 'Van Gogh - Starry Night - Google Art Project.jpg';
 
 export function useFifteenPuzzleGame({
+  gameName,
   storageKey,
   recordKey,
   onSolved,
@@ -286,6 +288,29 @@ export function useFifteenPuzzleGame({
     }
     return tiles[TILE_COUNT - 1] === null;
   }, [tiles]);
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    const formatTime = (secs?: number) =>
+      secs === undefined
+        ? '--:--'
+        : `${Math.floor(secs / 60)
+            .toString()
+            .padStart(2, '0')}:${(secs % 60).toString().padStart(2, '0')}`;
+
+    const updateTitle = () => {
+      if (isSolved) {
+        document.title = `${gameName} — Solved! ${formatTime(elapsed)} (${moves} moves)`;
+      } else {
+        document.title = `${gameName} — ${formatTime(elapsed)} — ${moves} moves`;
+      }
+    };
+
+    updateTitle();
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [elapsed, moves, isSolved]);
 
   // When solved, stop timer and update best records
   useEffect(() => {

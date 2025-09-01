@@ -56,10 +56,15 @@ export default {
 };
 
 function getHtmlPlugins(chunks) {
+  const chunkTitleMap = {
+    popup: 'Menu',
+    options: 'Settings',
+  };
+
   return chunks.map(
     (chunk) =>
       new HtmlWebpackPlugin({
-        title: `I'm movin' it - ${chunk}`,
+        title: `I'm movin' it - ${chunkTitleMap[chunk]}`,
         filename: `${chunk}.html`,
         chunks: [chunk],
       })

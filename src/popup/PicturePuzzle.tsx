@@ -29,6 +29,7 @@ const PicturePuzzle: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     handleKeyDown,
     isSolved,
   } = useFifteenPuzzleGame({
+    gameName: 'Picture Puzzle',
     storageKey,
     recordKey,
   });

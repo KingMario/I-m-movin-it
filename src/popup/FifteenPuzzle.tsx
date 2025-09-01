@@ -24,6 +24,7 @@ const FifteenPuzzle: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
     isSolved,
   } = useFifteenPuzzleGame({
+    gameName: 'Fifteen Puzzle',
     storageKey,
     recordKey,
   });
